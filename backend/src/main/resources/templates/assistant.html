@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Assistant')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main>
+  <h1>Portfolio assistant</h1>
+  <div class="card"><h3>Summary</h3><p th:text="${summary}">Summary</p></div>
+
+  <div class="card">
+    <h3>Ask a question</h3>
+    <form class="stack" th:action="@{/assistant}" method="post">
+      <label>Question
+        <input type="text" name="question" th:value="${question}" placeholder="e.g. What is my best performer?" required>
+      </label>
+      <div><button type="submit">Ask</button></div>
+    </form>
+    <div th:if="${answer}" style="margin-top:1rem">
+      <strong>Answer</strong>
+      <p th:text="${answer}">Answer</p>
+    </div>
+    <p class="error" style="color:var(--muted)">Currently rule-based. Plug an LLM into <code>AssistantService</code> for open-ended answers. Not financial advice.</p>
+  </div>
+</main>
+</body>
+</html>

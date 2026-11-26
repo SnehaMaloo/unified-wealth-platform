@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main>
+  <h1>Dashboard</h1>
+
+  <div class="grid">
+    <div class="card stat"><div class="label">Total value</div>
+      <div class="value" th:text="'₹' + ${#numbers.formatDecimal(summary.totalValue(),1,'COMMA',2,'POINT')}">₹0</div></div>
+    <div class="card stat"><div class="label">Invested</div>
+      <div class="value" th:text="'₹' + ${#numbers.formatDecimal(summary.totalInvested(),1,'COMMA',2,'POINT')}">₹0</div></div>
+    <div class="card stat"><div class="label">Gain / loss</div>
+      <div class="value" th:classappend="${summary.gain().signum() >= 0} ? 'good' : 'bad'"
+           th:text="'₹' + ${#numbers.formatDecimal(summary.gain(),1,'COMMA',2,'POINT')} + ' (' + ${summary.gainPct()} + '%)'">₹0</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Asset allocation</h3>
+    <p th:if="${#lists.isEmpty(allocation)}">No holdings yet.</p>
+    <div class="row" th:each="s : ${allocation}">
+      <span th:text="${s.assetClass()}">EQUITY</span>
+      <div class="bar"><span th:style="'width:' + ${s.pct()} + '%'"></span></div>
+      <span th:text="${s.pct()} + '%'">0%</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>AI summary</h3>
+    <p th:text="${aiSummary}">Summary</p>
+    <a class="btn ghost" th:href="@{/assistant}">Ask a question</a>
+  </div>
+</main>
+</body>
+</html>

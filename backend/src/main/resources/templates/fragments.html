@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' · Wealth Platform'">Wealth Platform</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:fragment="nav">
+  <span class="brand">Wealth Platform</span>
+  <a th:href="@{/}">Dashboard</a>
+  <a th:href="@{/holdings}">Holdings</a>
+  <a th:href="@{/transactions}">Transactions</a>
+  <a th:href="@{/assistant}">Assistant</a>
+</nav>
+</body>
+</html>

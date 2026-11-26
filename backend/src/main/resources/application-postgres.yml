@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/wealth
+    username: wealth
+    password: wealth
+  jpa:
+    hibernate:
+      ddl-auto: update
+wealth:
+  seed-demo-data: false
